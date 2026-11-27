@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light — cool slate + teal, high contrast */
+:root {
+  --background: #eef3f8;
+  --foreground: #0f172a;
+  --muted: #334155;
+  --subtle: #475569;
+  --border: #c5d0dc;
+  --border-strong: #94a3b8;
+  --surface: #ffffff;
+  --accent: #0f766e;
+  --accent-foreground: #f8fafc;
+  --header: rgba(238, 243, 248, 0.9);
+  --hero-glow: rgba(15, 118, 110, 0.22);
+  --hero-glow-secondary: rgba(14, 165, 233, 0.14);
+  --grid-line: rgba(15, 23, 42, 0.09);
+  --code-line: rgba(15, 118, 110, 0.08);
+  --selection: rgba(15, 118, 110, 0.18);
+  --success: #047857;
+  --danger: #b91c1c;
+  --brand: #0f766e;
+  --brand-soft: #ccfbf1;
+  --card-tint-a: rgba(15, 118, 110, 0.1);
+  --card-tint-b: rgba(14, 165, 233, 0.1);
+}
+
+/* Dark — unchanged engineering look */
+.dark {
+  --background: #09090b;
+  --foreground: #f4f4f5;
+  --muted: #a1a1aa;
+  --subtle: #71717a;
+  --border: #27272a;
+  --border-strong: #3f3f46;
+  --surface: #0c0c0e;
+  --accent: #f4f4f5;
+  --accent-foreground: #09090b;
+  --header: rgba(9, 9, 11, 0.82);
+  --hero-glow: rgba(255, 255, 255, 0.06);
+  --hero-glow-secondary: rgba(255, 255, 255, 0.03);
+  --grid-line: rgba(255, 255, 255, 0.04);
+  --code-line: rgba(255, 255, 255, 0.03);
+  --selection: rgba(228, 228, 231, 0.2);
+  --success: #34d399;
+  --danger: #f87171;
+  --brand: #a1a1aa;
+  --brand-soft: #18181b;
+  --card-tint-a: rgba(255, 255, 255, 0.04);
+  --card-tint-b: rgba(255, 255, 255, 0.03);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-surface: var(--surface);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-header: var(--header);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --font-sans: var(--font-instrument);
+  --font-display: var(--font-instrument);
+  --font-mono: var(--font-jetbrains);
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+  overflow-x: clip;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-instrument), system-ui, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Light-only atmospheric wash */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 50% at 100% -10%, rgba(15, 118, 110, 0.18), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 0% 20%, rgba(14, 165, 233, 0.14), transparent 50%),
+    radial-gradient(ellipse 55% 40% at 70% 110%, rgba(20, 184, 166, 0.1), transparent 55%),
+    linear-gradient(180deg, #eef3f8 0%, #e8eef5 45%, #f3f6fa 100%);
+}
+
+html.dark body::before {
+  background: transparent;
+}
+
+section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+@media (min-width: 640px) {
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+.font-display {
+  font-family: var(--font-instrument), system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--selection);
+  color: var(--foreground);
+}
+
+input,
+textarea,
+button {
+  font: inherit;
+}
+
+/* Light mode: stronger interactive surfaces */
+:root input,
+:root textarea {
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+html.dark input,
+html.dark textarea {
+  background: transparent;
+  box-shadow: none;
+}
